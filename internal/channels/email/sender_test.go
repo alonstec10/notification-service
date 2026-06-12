@@ -6,7 +6,7 @@ import (
 )
 
 func TestBuildMessagePlainText(t *testing.T) {
-	msg := buildMessage("from@example.com", []string{"to@example.com"}, nil, nil, "Hello", "plain body", "")
+	msg := buildMessage("from@example.com", []string{"to@example.com"}, nil, "Hello", "plain body", "")
 
 	if !strings.Contains(msg, "Subject: Hello") {
 		t.Fatalf("expected subject in message, got: %s", msg)
@@ -17,7 +17,7 @@ func TestBuildMessagePlainText(t *testing.T) {
 }
 
 func TestBuildMessageMultipart(t *testing.T) {
-	msg := buildMessage("from@example.com", []string{"to@example.com"}, nil, nil, "Hello", "plain", "<p>html</p>")
+	msg := buildMessage("from@example.com", []string{"to@example.com"}, nil, "Hello", "plain", "<p>html</p>")
 
 	if !strings.Contains(msg, "multipart/alternative") {
 		t.Fatalf("expected multipart message, got: %s", msg)
